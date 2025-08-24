@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\Web;
 
-use App\Helpers\LogActivity;
-use App\Http\Controllers\Controller;
-use App\Models\CashBook;
 use App\Models\Cost;
 use App\Models\Santri;
+use App\Models\CashBook;
 use App\Models\Syahriah;
 use PDF;
+use App\Helpers\LogActivity;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Gate;
 
 class SyahriahController extends Controller
@@ -31,26 +31,34 @@ class SyahriahController extends Controller
      */
     public function index(Request $request)
     {
-        $now  = (int) date('Y');
-        $data = Santri::with('syahriahs')->get();
-        $year = $request->year;
-        if ($year) $now = $year;
+        $now = date('Y');
 
-        $syahriahs = Syahriah::with('santris')->latest()->paginate(10);
-        $keyword = $request->keyword;
-        if ($keyword)
+        if (auth()->user()->role == 'Santri') {
+            // Ambil santri milik user yang login
+            $santri = auth()->user()->santris;
+
+            // Data untuk tabel syahriah per bulan
+            $data = collect([$santri]); // cukup 1 santri saja
+
+            // Riwayat pembayaran khusus santri ini
             $syahriahs = Syahriah::with('santris')
-                ->where('date', 'LIKE', "%$keyword%")
-                ->orWhere('month', 'LIKE', "%$keyword%")
-                ->orWhere('year', 'LIKE', "%$keyword%")
-                ->orWhereHas('santris', function ($query) use ($keyword) {
-                    $query->where('name', 'LIKE', "%$keyword%");
-                })
-                ->latest()
+                ->where('santri_id', $santri->id)
+                ->orderBy('year', 'desc')
+                ->orderBy('month', 'asc')
                 ->paginate(10);
+        } else {
+            // Admin atau operator → tetap bisa lihat semua
+            $data = Santri::orderBy('name', 'asc')->get();
 
-        return view('syahriah.index', compact('now', 'data', 'syahriahs'));
+            $syahriahs = Syahriah::with('santris')
+                ->orderBy('year', 'desc')
+                ->orderBy('month', 'asc')
+                ->paginate(10);
+        }
+
+        return view('syahriah.index', compact('data', 'syahriahs', 'now'));
     }
+
 
     /**
      *

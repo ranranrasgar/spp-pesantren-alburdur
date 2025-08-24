@@ -1,5 +1,5 @@
 @extends('layouts.home')
-@section('title_page','Syahriah/SPP Santri')
+@section('title_page', 'Syahriah/SPP Santri')
 @section('content')
 
     @if (Session::has('alert'))
@@ -12,9 +12,11 @@
     @endif
 
     <div class="row">
-        <div class="col-md-8">    
-            <a href="{{ route('syahriah.create') }}" class="btn btn-primary">Bayar Syahriah (SPP)</a><br><br>                      
-        </div>
+        @if (auth()->user()->role != 'Santri')
+            <div class="col-md-8">
+                <a href="{{ route('syahriah.create') }}" class="btn btn-primary">Bayar Syahriah (SPP)</a><br><br>
+            </div>
+        @endif
         <div class="col-md-4 mb-3">
             <form action="#" class="flex-sm">
                 <div class="input-group">
@@ -26,11 +28,13 @@
                         @endfor
                     </select>
                     <div class="input-group-append">
-                        <button class="btn btn-primary mr-2 rounded-right" type="submit"><i class="fas fa-search"></i></button>
-                        <button onclick="window.location.href='{{ route('syahriah.index') }}'" type="button" class="btn btn-md btn-secondary rounded"><i class="fas fa-sync-alt"></i></button>
+                        <button class="btn btn-primary mr-2 rounded-right" type="submit"><i
+                                class="fas fa-search"></i></button>
+                        <button onclick="window.location.href='{{ route('syahriah.index') }}'" type="button"
+                            class="btn btn-md btn-secondary rounded"><i class="fas fa-sync-alt"></i></button>
                     </div>
                 </div>
-                <br> 
+                <br>
             </form>
         </div>
     </div>
@@ -62,76 +66,88 @@
                 @forelse ($data as $syahriah => $result)
                     <tr align="center">
                         <td>{{ $syahriah + 1 }}</td>
-                        <td><a href="{{ route('santri.show', $result->id) }}" target="blank">{{ $result->name }}</a></td>
+                        <td><a href="{{ route('santri.show', $result->id) }}">{{ $result->name }}</a></td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Jan')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Jan')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Feb')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Feb')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Mar')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Mar')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Apr')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Apr')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'May')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'May')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Jun')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Jun')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Jul')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Jul')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Aug')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Aug')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Sep')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Sep')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Oct')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Oct')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Nov')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Nov')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
                         <td>
                             <div class="custom-control custom-checkbox" style="display: flex">
-                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Dec')->where('year', $now)->exists()) checked @endif>
+                                <input type="checkbox" class="custom-control-input" id="cbx-2" disabled
+                                    @if (\App\Models\Syahriah::where('santri_id', $result->id)->where('month', 'Dec')->where('year', $now)->exists()) checked @endif>
                                 <label class="custom-control-label" for="cbx-2"></label>
                             </div>
                         </td>
@@ -148,16 +164,20 @@
     <br><br><br>
     <div class="container">
         <div class="row mb-3">
-            <div class="col-md-8">                
+            <div class="col-md-8">
                 <h4>Riwayat Pembayaran</h4>
             </div>
             <div class="col-md-4">
                 <form action="#" class="flex-sm">
                     <div class="input-group">
-                        <input type="text" name="keyword" class="form-control" placeholder="Search" value="{{ Request::get('keyword') }}">
+                        <input type="text" name="keyword" class="form-control" placeholder="Search"
+                            value="{{ Request::get('keyword') }}">
+
                         <div class="input-group-append">
-                            <button class="btn btn-primary mr-2 rounded-right" type="submit"><i class="fas fa-search"></i></button>
-                            <button onclick="window.location.href='{{ route('syahriah.index') }}'" type="button" class="btn btn-md btn-secondary rounded"><i class="fas fa-sync-alt"></i></button>
+                            <button class="btn btn-primary mr-2 rounded-right" type="submit"><i
+                                    class="fas fa-search"></i></button>
+                            <button onclick="window.location.href='{{ route('syahriah.index') }}'" type="button"
+                                class="btn btn-md btn-secondary rounded"><i class="fas fa-sync-alt"></i></button>
                         </div>
                     </div>
                 </form>
@@ -169,7 +189,7 @@
                     <tr align="center">
                         <th width="5%">No</th>
                         <th>Nama</th>
-                        <th>Alamat</th>
+                        <th>Jumlah</th>
                         <th>Bulan</th>
                         <th>Tahun</th>
                         <th>Tanggal Bayar</th>
@@ -180,15 +200,22 @@
                     @forelse ($syahriahs as $syahriah => $result)
                         <tr>
                             <td>{{ $syahriah + $syahriahs->firstitem() }}</td>
-                            <td><a href="{{ route('santri.show',$result->santris->id) }}" target="blank">{{ $result->santris->name }}</a></td>
-                            <td>{{ $result->santris->address }}</td>
+                            <td><a
+                                    href="{{ route('santri.show', $result->santris->id) }}">{{ $result->santris->name }}</a>
+                            </td>
+                            {{-- // tambahkan format curr --}}
+
+                            <td>Rp. {{ number_format($result->spp, 0, ',', '.') }}</td>
                             <td>{{ $result->month }}</td>
                             <td>{{ $result->year }}</td>
                             <td>{{ $result->date }}</td>
                             <td align="center">
-                                <a href="{{ route('syahriah.print', $result->id) }}" type="button" class="btn btn-sm btn-warning"><i class="fas fa-print"></i></a>
-                                @if (auth()->user()->role == 'Administrator')      
-                                    <a href="javascript:void(0)" id="btn-delete" class="btn btn-sm btn-danger" onclick="deleteData('{{ $result->id }}')" data-toggle="modal" data-target="#deleteSyahriahModal"><i class="fas fa-trash"></i></a>
+                                <a href="{{ route('syahriah.print', $result->id) }}" type="button"
+                                    class="btn btn-sm btn-warning"><i class="fas fa-print"></i></a>
+                                @if (auth()->user()->role == 'Administrator')
+                                    <a href="javascript:void(0)" id="btn-delete" class="btn btn-sm btn-danger"
+                                        onclick="deleteData('{{ $result->id }}')" data-toggle="modal"
+                                        data-target="#deleteSyahriahModal"><i class="fas fa-trash"></i></a>
                                 @endif
                             </td>
                         </tr>
@@ -201,7 +228,9 @@
             </table>
         </div>
         <div class="mt-2 float-left">
-            <span class="ml-3">Data Keseluruhan: <span class="text-primary font-weight-bold">{{ DB::table('syahriahs')->count() }}</span> Pembayaran syahriah telah terdaftar.</span>
+            <span class="ml-3">Data Keseluruhan: <span
+                    class="text-primary font-weight-bold">{{ DB::table('syahriahs')->count() }}</span> Pembayaran syahriah
+                telah terdaftar.</span>
         </div>
         <div class="mt-3 float-right">
             {{ $syahriahs->links() }}
@@ -240,10 +269,11 @@
 @section('script')
     <script>
         function deleteData(id) {
-            let url = '{{ route("syahriah.destroy", ":id") }}';
-            url     = url.replace(':id', id);
+            let url = '{{ route('syahriah.destroy', ':id') }}';
+            url = url.replace(':id', id);
             $("#deleteForm").attr('action', url);
         }
+
         function formSubmit() {
             $("#deleteForm").submit();
         }

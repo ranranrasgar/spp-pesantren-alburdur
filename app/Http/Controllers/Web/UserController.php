@@ -31,17 +31,20 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
-        $data       = User::with('santris')->latest()->paginate(10);
-        $keyword    = $request->keyword;
-        if ($keyword)
-        $data   = User::with('santris')
-                ->where('email', 'LIKE', "%$keyword%")
-                ->orWhere('role', 'LIKE', "%$keyword%")
-                ->orWhereHas('santris', function ($query) use ($keyword) {
-                    $query->where('name', 'LIKE', "%$keyword%");
-                })
-                ->latest()
-                ->paginate(10);
+        $query = User::with('santris')->latest();
+
+        if ($request->keyword) {
+            $keyword = $request->keyword;
+            $query->where(function ($q) use ($keyword) {
+                $q->where('email', 'LIKE', "%$keyword%")
+                    ->orWhere('role', 'LIKE', "%$keyword%")
+                    ->orWhereHas('santris', function ($sub) use ($keyword) {
+                        $sub->where('name', 'LIKE', "%$keyword%");
+                    });
+            });
+        }
+
+        $data = $query->paginate(10);
 
         return view('user.index', compact('data'));
     }
@@ -105,7 +108,7 @@ class UserController extends Controller
             $validatedData = $request->all();
             $validatedData['password'] = Hash::make($request->password);
             $user->update($validatedData);
-    
+
             LogActivity::addToLog('Edit Data Pengguna');
             return redirect()->route('pengguna.index')
                 ->with('alert', 'Pengguna berhasil diupdate.');
@@ -126,14 +129,14 @@ class UserController extends Controller
 
             if (auth()->user() == $user) {
                 return redirect()->back()
-                    ->with('alert','Gagal menghapus data sendiri.');
+                    ->with('alert', 'Gagal menghapus data sendiri.');
             }
 
             $user->delete();
-    
+
             LogActivity::addToLog('Hapus Data Pengguna');
             return redirect()->route('pengguna.index')
-                ->with('alert','Pengguna berhasil dihapus.');
+                ->with('alert', 'Pengguna berhasil dihapus.');
         }
         abort(403);
     }

@@ -18,14 +18,8 @@ class CreateUsersTable extends Migration
             $table->string('email')->unique();
             $table->string('password');
             $table->enum('role', ['Administrator', 'Pengurus', 'Santri']);
-            $table->uuid('santri_id');
-            $table->timestamps();
 
-            $table->foreign('santri_id')
-                ->references('id')
-                ->on('santris')
-                ->onDelete('cascade')
-                ->onUpdate('cascade');
+            $table->timestamps();
         });
     }
 

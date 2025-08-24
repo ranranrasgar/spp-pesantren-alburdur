@@ -32,6 +32,9 @@ class CreateSantrisTable extends Migration
             $table->year('entry_year');
             $table->year('year_out')->nullable();
             $table->string('photo')->nullable();
+            $table->uuid('user_id')->nullable();
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+
             $table->timestamps();
         });
     }

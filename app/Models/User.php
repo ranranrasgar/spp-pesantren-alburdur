@@ -13,7 +13,7 @@ class User extends Authenticatable implements JWTSubject
     use HasFactory, Notifiable, Uuids;
 
     public $incrementing = false;
-    
+
     /**
      * The attributes that are mass assignable.
      *
@@ -37,7 +37,7 @@ class User extends Authenticatable implements JWTSubject
 
     public function santris()
     {
-        return $this->belongsTo(Santri::class, 'santri_id');
+        return $this->hasOne(Santri::class, 'user_id', 'id');
     }
 
     public function log_activities()
@@ -50,7 +50,8 @@ class User extends Authenticatable implements JWTSubject
      *
      * @return mixed
      */
-    public function getJWTIdentifier() {
+    public function getJWTIdentifier()
+    {
         return $this->getKey();
     }
 
@@ -59,7 +60,8 @@ class User extends Authenticatable implements JWTSubject
      *
      * @return array
      */
-    public function getJWTCustomClaims() {
+    public function getJWTCustomClaims()
+    {
         return [];
-    } 
+    }
 }

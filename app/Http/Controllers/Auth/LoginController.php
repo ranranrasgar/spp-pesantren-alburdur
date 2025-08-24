@@ -53,13 +53,13 @@ class LoginController extends Controller
      */
     protected function authenticated(Request $request, $user)
     {
-        if ($user->role == 'Santri') {
-            Auth::logout();
-            Session::flush();
+        // if ($user->role == 'Santri') {
+        //     Auth::logout();
+        //     Session::flush();
 
-            return redirect('login')
-                ->with('alert', 'Pengguna tidak memiliki hak akses pada web.');
-        }
+        //     return redirect('login')
+        //         ->with('alert', 'Pengguna tidak memiliki hak akses pada web.');
+        // }
 
         LogActivity::addToLog('User Login');
     }
@@ -73,7 +73,7 @@ class LoginController extends Controller
     public function logout(Request $request)
     {
         LogActivity::addToLog('User Logout');
-        
+
         $this->guard()->logout();
 
         $request->session()->invalidate();

@@ -1,5 +1,5 @@
 @extends('layouts.home')
-@section('title_page','Data Pengguna')
+@section('title_page', 'Data Pengguna')
 @section('content')
 
     @if (Session::has('alert'))
@@ -18,10 +18,13 @@
         <div class="col-md-4 mb-3">
             <form action="#" class="flex-sm">
                 <div class="input-group">
-                    <input type="text" name="keyword" class="form-control" placeholder="Search" value="{{ Request::get('keyword') }}">
+                    <input type="text" name="keyword" class="form-control" placeholder="Search"
+                        value="{{ Request::get('keyword') }}">
                     <div class="input-group-append">
-                        <button class="btn btn-primary mr-2 rounded-right" type="submit"><i class="fas fa-search"></i></button>
-                        <button onclick="window.location.href='{{ route('pengguna.index') }}'" type="button" class="btn btn-md btn-secondary rounded"><i class="fas fa-sync-alt"></i></button>
+                        <button class="btn btn-primary mr-2 rounded-right" type="submit"><i
+                                class="fas fa-search"></i></button>
+                        <button onclick="window.location.href='{{ route('pengguna.index') }}'" type="button"
+                            class="btn btn-md btn-secondary rounded"><i class="fas fa-sync-alt"></i></button>
                     </div>
                 </div>
             </form>
@@ -43,28 +46,47 @@
                 @forelse ($data as $user => $result)
                     <tr>
                         <td>{{ $user + $data->firstitem() }}</td>
-                        <td><a href="{{ route('santri.show', $result->santris->id) }}">{{ $result->santris->name }}</a></td>
+
+                        {{-- cek dulu apakah user punya santri --}}
+                        <td>
+                            @if ($result->santri)
+                                <a href="{{ route('santri.show', $result->santri->id) }}">
+                                    {{ $result->santri->name }} ( {{ $result->santri->name }})
+                                </a>
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
+
                         <td>{{ $result->email }}</td>
                         <td>{{ $result->role }}</td>
                         <td align="center">
                             @if (Auth::user()->role == 'Pengurus')
                                 <small class="text-warning">No Action</small>
-                            @else                                
-                                <a href="{{ route('pengguna.edit', $result->id) }}" type="button" class="btn btn-sm btn-info"><i class="fas fa-pen"></i></a>                                
-                                <a href="javascript:void(0)" id="btn-delete" class="btn btn-sm btn-danger" onclick="deleteData('{{ $result->id }}')" data-toggle="modal" data-target="#deleteSuratModal"><i class="fas fa-trash"></i></a>
+                            @else
+                                <a href="{{ route('pengguna.edit', $result->id) }}" class="btn btn-sm btn-info">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <a href="javascript:void(0)" id="btn-delete" class="btn btn-sm btn-danger"
+                                    onclick="deleteData('{{ $result->id }}')" data-toggle="modal"
+                                    data-target="#deleteSuratModal">
+                                    <i class="fas fa-trash"></i>
+                                </a>
                             @endif
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4">Tidak ada data.</td>
+                        <td colspan="5">Tidak ada data.</td>
                     </tr>
                 @endforelse
             </tbody>
+
         </table>
     </div>
     <div class="mt-2 float-left">
-        <span class="ml-3">Data Keseluruhan: <span class="text-primary font-weight-bold">{{ DB::table('users')->count() }}</span> Pengguna.</span>
+        <span class="ml-3">Data Keseluruhan: <span
+                class="text-primary font-weight-bold">{{ DB::table('users')->count() }}</span> Pengguna.</span>
     </div>
     <div class="mt-3 float-right">
         {{ $data->links() }}
@@ -102,13 +124,13 @@
 @section('script')
     <script>
         function viewFile(data) {
-            let url = window.location.origin+'/storage/in-mail/'+data;
+            let url = window.location.origin + '/storage/in-mail/' + data;
             $('#embed-file').attr('src', url);
         }
 
         function deleteData(id) {
-            let url = '{{ route("pengguna.destroy", ":id") }}';
-            url     = url.replace(':id', id);
+            let url = '{{ route('pengguna.destroy', ':id') }}';
+            url = url.replace(':id', id);
             $("#deleteForm").attr('action', url);
         }
 
